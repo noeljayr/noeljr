@@ -212,11 +212,7 @@ export default function Work() {
             ))}
           </div>
 
-          {/* Left fade overlay */}
-          <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-(--bg) to-transparent pointer-events-none z-2" />
-
-          {/* Right fade overlay */}
-          <div className="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-(--bg) to-transparent pointer-events-none z-2" />
+        
         </div>
 
         <div className="work-foot mono">{active.meta}</div>
