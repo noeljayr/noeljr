@@ -79,12 +79,7 @@ const PROJECTS = [
     period: "2026 · 2 Months",
     team: "Solo",
     scope: "System + landing page",
-    summary:
-      "An e-commerce platform connecting Malawian farmers directly to buyers, bridging the gap between local agriculture and household demand through structured logistics.",
-    body: [
-      "Lehazin addresses distribution friction in Malawi's agricultural supply chain. Farmers lack direct market access; households and restaurants lack reliable sourcing for local produce. The platform intermediates: farmers list inventory, buyers order by category (raw or processed), and fulfillment runs through a hub model that maintains cold chain integrity.",
-      "The system handles three buyer segments households, restaurants, and bulk business orders with pricing and delivery SLA differentiated by volume. Built on a transactional model with supplier onboarding, inventory sync, and multi-channel payment integration. Revenue model combines transaction fees and premium supplier placement.",
-    ],
+
     metrics: [
       ["+1K", "Sales"],
       ["MWK 250K", "Revenue"],
@@ -108,8 +103,6 @@ const PROJECTS = [
     period: "2025 · 3 Weeks",
     team: "Solo",
     scope: "Landing page design",
-    summary:
-      "A youth-led social enterprise building affordable assistive learning technologies for visually impaired students in Malawi where imported solutions cost more than families earn annually.",
 
     category: "mobile",
     highlight: {

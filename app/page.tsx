@@ -10,7 +10,6 @@ import About from "@/components/About";
 import Process from "@/components/Process";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import Overlays from "@/components/Overlays";
 import Toast from "@/components/Toast";
 import ClientWrapper from "@/components/ClientWrapper";
 
@@ -53,11 +52,7 @@ export default function Home() {
       <Process />
       <Contact onToast={handleToast} />
       <Footer />
-      <Overlays
-        previewImage={previewImage}
-        caseIndex={caseIndex}
-        onCloseCase={handleCloseCase}
-      />
+      
       <Toast message={toastMessage} show={showToast} />
     </ClientWrapper>
   );
