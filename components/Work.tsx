@@ -178,7 +178,7 @@ export default function Work() {
         <div className="w-full relative">
           <div className="w-full grid grid-flow-col gap-2 relative overflow-x-auto pt-4! rounded-lg no-scrollbar">
             <div
-              className={`aspect-square w-150 max-sm:w-[85vw] border border-(--hair) flex relative rounded-lg overflow-hidden  items-center justify-center bg-[#E9E7E8]`}
+              className={`aspect-square w-150 max-sm:w-[80vw] border border-(--hair) flex relative rounded-lg overflow-hidden  items-center justify-center bg-[#E9E7E8]`}
             >
               {active.highlight.type == "image" ? (
                 <img
@@ -201,7 +201,7 @@ export default function Work() {
             {active.images.map((i) => (
               <div
                 key={i}
-                className="aspect-square w-150 max-sm:w-[85vw] border border-(--hair) flex relative rounded-lg overflow-hidden  items-center justify-center bg-[#E9E7E8]"
+                className="aspect-square w-150 max-sm:w-[80vw] border border-(--hair) flex relative rounded-lg overflow-hidden  items-center justify-center bg-[#E9E7E8]"
               >
                 <img
                   src={i}
