@@ -1,33 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useState, useEffect, act } from "react";
 
 const PROJECTS = [
-  {
-    id: "kin",
-    title: "Kin",
-    sector: "Fintech",
-    year: "2026",
-    meta: "Research · Design · Development",
-    role: "Founding Designer",
-    period: "2026 — Present",
-    team: "Solo",
-    scope: "Mobile app + landing page",
-    summary:
-      "A finance tracker unifying transactions from three fragmented services into one structured interface, built from genuine friction.",
-    body: [
-      "KIN started with a personal problem: understanding monthly spending across Airtel Money, TNM Mpamba, and National Bank meant switching between three inboxes and parsing inconsistent message formats. The cognitive load made financial clarity feel like archaeology.",
-      "The solution processes transaction messages into a clean view. Playful micro-animations ease navigation without compromising usability. The app reflects my product philosophy: spot a real problem, design a solution, ship it, then iterate.",
-    ],
-    metrics: [
-      ["273", "Total downloads"],
-      ["Active", "Current status"],
-      ["3", "Banks supported"],
-    ],
-    img: "/projects/kin/kin-cover.png",
-    images: ["/projects/kin/1.png", "/projects/kin/2.png"],
-    link: "https://kin.noeljr.com/",
-  },
   {
     id: "timvane",
     title: "Timvane Capital",
@@ -38,49 +14,60 @@ const PROJECTS = [
     period: "2026 — Present · 2 months",
     team: "Solo + 1 Compliance officer",
     scope: "System + Marketing",
-    summary:
-      "A secured personal loan platform turning assets into fast capital, built on transparent pricing and responsible lending for Malawi's everyday earners.",
-    body: [
-      "Timvane Capital solves a market gap: Malawi's salaried workers, traders, and small business owners need credit but lack traditional banking relationships. The platform accepts what they already own phones, vehicles, land, salary as collateral, with loan-to-value ratios calibrated for local asset volatility.",
-      "Every fee is disclosed upfront. Reducing-balance interest means early repayment cuts total cost. The system processes applications through five stages: apply, assess, approve, secure, fund with compliance baked into every approval tier. Currently operational with multi-channel repayment and credit bureau integration.",
-    ],
-    metrics: [
-      ["−52%", "Charting time"],
-      ["Active", "Current status"],
-      ["90%", "Complete"],
-    ],
-    img: "/projects/timvane/timvane-cover.png",
+
+    category: "mobile",
+    highlight: {
+      type: "video",
+      src: "/projects/timvane/cover-vid.mp4",
+    },
     images: [
       "/projects/timvane/1.png",
       "/projects/timvane/2.png",
+      "/projects/timvane/3.png",
+      "/projects/timvane/4.png",
     ],
+    link: "https://timvane.noeljr.com/",
   },
   {
-    id: "sygenius",
-    title: "Sygenius",
-    sector: "Education",
+    id: "kin",
+    title: "Kin",
+    sector: "Fintech",
     year: "2026",
-    meta: "AI · Education · Design",
+    meta: "Research · Design · Development",
+    role: "Founding Designer",
+    period: "2026 — Present",
+    team: "Solo",
+    scope: "Mobile app + landing page",
+    category: "mobile",
+    highlight: {
+      type: "image",
+      src: "/projects/kin/kin-cover.png",
+    },
+    images: [
+      "/projects/kin/1.png",
+      "/projects/kin/2.png",
+      "/projects/kin/3.png",
+      "/projects/kin/4.png",
+    ],
+    link: "https://kin.noeljr.com/",
+  },
+
+  {
+    id: "erp",
+    title: "Bintel ERP",
+    sector: "software",
+    year: "2026",
+    meta: "Automation · CI/CD · Design",
     role: "Product Designer",
     period: "2026 · 2 month",
     team: "1 designer · Teacher",
     scope: "Concept to design",
-    summary:
-      "An AI-powered exam prep platform aligning quiz content with MANEB and IGCSE syllabuses turning fragmented study materials into adaptive learning paths.",
-    body: [
-      "Sygenius addresses preparation gaps for students sitting dual-track exams in Malawi: local MANEB and international IGCSE syllabuses have overlapping content but distinct question styles. The platform uses AI to analyze user performance patterns and surface syllabus-aligned questions where comprehension is weakest, converting passive review into targeted practice.",
-      "The design balances gamification mechanics (leaderboards, weekly prizes, streak tracking) with pedagogical structure, AI-generated supplementary notes contextualize wrong answers rather than just marking them incorrect.",
-    ],
-    metrics: [
-      ["+100", "Screens"],
-      ["+500", "Students"],
-      ["100%", "Complete"],
-    ],
-    img: "/projects/sygenius/cover.png",
-    images: [
-      "/projects/sygenius/1.png",
-      "/projects/sygenius/2.png",
-    ],
+    category: "web",
+    highlight: {
+      type: "image",
+      src: "/projects/erp/erp-cover.png",
+    },
+    images: ["/projects/erp/1.png", "/projects/erp/2.png"],
   },
   {
     id: "lehazin",
@@ -103,11 +90,12 @@ const PROJECTS = [
       ["MWK 250K", "Revenue"],
       ["+200", "Customers"],
     ],
-    img: "/projects/lehazin/cover.png",
-    images: [
-      "/projects/lehazin/1.png",
-      "/projects/lehazin/2.png",
-    ],
+    category: "mobile",
+    highlight: {
+      type: "image",
+      src: "/projects/lehazin/cover.png",
+    },
+    images: ["/projects/lehazin/1.png", "/projects/lehazin/2.png"],
     link: "https://www.lehazin.com/",
   },
   {
@@ -122,86 +110,123 @@ const PROJECTS = [
     scope: "Landing page design",
     summary:
       "A youth-led social enterprise building affordable assistive learning technologies for visually impaired students in Malawi where imported solutions cost more than families earn annually.",
-    body: [
-      "Goldilocks started from a resource constraint: assistive technologies for visually impaired learners in Malawi are either unaffordable imports or nonexistent. The enterprise designs locally-manufactured learning tools: tactile materials, audio devices, adaptive interfaces calibrated to classroom environments with inconsistent power and no repair infrastructure.",
-      "The landing page needed to balance institutional credibility (for donor acquisition) with accessibility compliance (to reflect the mission). Typography scales fluidly, color ratios meet WCAG AA, and navigation works without vision. The site has supported partnerships with local schools and international recognition, translating impact metrics into continued funding.",
-    ],
-    metrics: [
-      ["14→1", "Surfaces unified"],
-      ["3w→2d", "New screen time"],
-      ["128", "Components"],
-    ],
-    img: "/projects/goldilocks/cover.png",
+
+    category: "mobile",
+    highlight: {
+      type: "image",
+      src: "/projects/goldilocks/cover.png",
+    },
+    images: ["/projects/goldilocks/1.png", "/projects/goldilocks/2.png"],
+  },
+  {
+    id: "random",
+    title: "Random Screens",
+    sector: "All",
+    year: "2025",
+    meta: "Website · Design · Accessibility",
+    role: "Web Designer",
+    period: "2025 · 3 Weeks",
+    team: "Solo",
+    category: "mobile",
+    highlight: {
+      type: "video",
+      src: "/projects/random/cover-vid.mp4",
+    },
     images: [
-      "/projects/goldilocks/1.png",
-      "/projects/goldilocks/2.png",
+      "/projects/random/1.png",
+      "/projects/random/2.png",
+      "/projects/random/3.png",
     ],
   },
 ];
 
-interface WorkProps {
-  onProjectHover?: (img: string | null) => void;
-  onOpenCase?: (index: number) => void;
-}
-
-export default function Work({ onProjectHover, onOpenCase }: WorkProps) {
-  const [isFinePointer, setIsFinePointer] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    setIsFinePointer(matchMedia("(pointer: fine)").matches);
-    setReducedMotion(matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-
-  const handleMouseEnter = (img: string) => {
-    if (isFinePointer && !reducedMotion && onProjectHover) {
-      onProjectHover(img);
-    }
-  };
-
-  const handleMouseLeave = () => {
-    if (isFinePointer && !reducedMotion && onProjectHover) {
-      onProjectHover(null);
-    }
-  };
-
+export default function Work() {
+  const [active, setActive] = useState(PROJECTS[0]);
+  const router = useRouter();
   return (
     <section id="work" aria-labelledby="work-heading">
       <div className="wrap">
-        <div className="shead io">
+        <div className="shead io gap-6">
           <h2 id="work-heading" className="heading">
             Works
           </h2>
           <span className="subheading">Some of my best projects</span>
         </div>
-        <div className="work-list" id="workList" role="list">
+        <div className="flex gap-4 flex-wrap" role="list">
           {PROJECTS.map((project, i) => (
-            <button
-              key={project.id}
-              className="row io"
-              style={{ transitionDelay: `${i * 0.06}s` }}
-              aria-label={`Open case study: ${project.title}`}
-              onClick={() => onOpenCase?.(i)}
-              onMouseEnter={() => handleMouseEnter(project.img)}
-              onMouseLeave={handleMouseLeave}
+            <div
+              key={i}
+              role="button"
+              className={`flex items-center justify-center gap-2 ${project.id === active.id ? "ml-0.5! [color:var(--bg)]!  bg-(--ink) p-2! px-4! rounded-full" : ""} cursor-pointer`}
             >
-              <span className="num">0{i + 1}</span>
-              <span className="row-title">{project.title}</span>
-              <span className="row-meta">{project.meta}</span>
-              <span className="row-arr">
-                <i className="ti ti-arrow-right"></i>
+              <span
+                onClick={() => setActive(project)}
+                key={project.id}
+                className={`${active.id == project.id ? "opacity-100" : "opacity-50"} ease`}
+                style={{ transitionDelay: `${i * 0.06}s` }}
+                aria-label={`Open case study: ${project.title}`}
+              >
+                <span>{project.title}</span>
               </span>
-            </button>
+              {active.id == project.id && project.link && (
+                <a
+                  target="_blank"
+                  href={project.link}
+                  className="pl-2! h-[70%] flex items-center justify-center border-l border-l-(--bg)/50 text-[12px] gap-1"
+                >
+                  Visit site
+                  <i className="ti ti-arrow-up-right"></i>
+                </a>
+              )}
+            </div>
           ))}
         </div>
-        <div className="work-foot mono">
-          <span>Archive &amp; NDA work on request</span>
-          <span itemScope itemType="https://schema.org/ContactPoint">
-            <a href="mailto:noeljayr01@gmail.com" itemProp="email">
-              noeljayr01@gmail.com
-            </a>
-          </span>
+
+        <div className="w-full relative">
+          <div className="w-full grid grid-flow-col gap-2 relative overflow-x-auto pt-4! rounded-lg no-scrollbar">
+            <div
+              className={`aspect-square w-150 max-sm:w-[85vw] border border-(--hair) flex relative rounded-lg overflow-hidden  items-center justify-center bg-[#E9E7E8]`}
+            >
+              {active.highlight.type == "image" ? (
+                <img
+                  src={active.highlight.src}
+                  className={` ${active.id == "erp" ? "w-full scale-[1.7] h-auto" : "w-full h-full"}  absolute object-cover`}
+                />
+              ) : (
+                <video
+                  className={`w-auto  ${active.id == "random" ? "h-full" : "h-[90%]"} rounded-3xl absolute object-cover`}
+                  src={active.highlight.src}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  controls
+                  preload="metadata"
+                ></video>
+              )}
+            </div>
+            {active.images.map((i) => (
+              <div
+                key={i}
+                className="aspect-square w-150 max-sm:w-[85vw] border border-(--hair) flex relative rounded-lg overflow-hidden  items-center justify-center bg-[#E9E7E8]"
+              >
+                <img
+                  src={i}
+                  className="w-full h-full object-cover rounded-lg absolute"
+                  alt=""
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Left fade overlay */}
+          <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-(--bg) to-transparent pointer-events-none z-2" />
+
+          {/* Right fade overlay */}
+          <div className="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-(--bg) to-transparent pointer-events-none z-2" />
         </div>
+
+        <div className="work-foot mono">{active.meta}</div>
       </div>
     </section>
   );

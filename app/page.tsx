@@ -47,7 +47,7 @@ export default function Home() {
       <JsonLd />
       <Nav />
       <Hero />
-      <Work onProjectHover={handleProjectHover} onOpenCase={handleOpenCase} />
+      <Work />
       <Capabilities />
       <About />
       <Process />
