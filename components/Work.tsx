@@ -94,22 +94,27 @@ const PROJECTS = [
     link: "https://www.lehazin.com/",
   },
   {
-    id: "goldilocks",
-    title: "Goldilocks",
-    sector: "Education",
+    id: "mzunipay",
+    title: "MzuniPay",
+    sector: "Fintech",
     year: "2025",
-    meta: "Website · Design · Accessibility",
+    meta: "Fintech · Payments · Education",
     role: "Web Designer",
-    period: "2025 · 3 Weeks",
+    period: "2024 · 8 Months",
     team: "Solo",
-    scope: "Landing page design",
+    scope: "Systems",
 
-    category: "mobile",
+    category: "web",
     highlight: {
       type: "image",
-      src: "/projects/goldilocks/cover.png",
+      src: "/projects/mzunipay/cover.png",
     },
-    images: ["/projects/goldilocks/1.png", "/projects/goldilocks/2.png"],
+    images: [
+      "/projects/mzunipay/1.png",
+      "/projects/mzunipay/2.png",
+      "/projects/mzunipay/3.png",
+    ],
+    link: "https://mzunipay.noeljr.com",
   },
   {
     id: "random",
@@ -118,7 +123,7 @@ const PROJECTS = [
     year: "2025",
     meta: "Website · Design · Accessibility",
     role: "Web Designer",
-    period: "2025 · 3 Weeks",
+    period: "∞ · ∞",
     team: "Solo",
     category: "mobile",
     highlight: {
@@ -211,11 +216,13 @@ export default function Work() {
               </div>
             ))}
           </div>
-
-        
         </div>
 
-        <div className="work-foot mono">{active.meta}</div>
+        <div className="work-foot mono">
+          {active.meta}
+
+          <span>{active.period}</span>
+        </div>
       </div>
     </section>
   );
