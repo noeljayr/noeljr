@@ -402,9 +402,7 @@ export default function Work() {
     });
   }, [active, activeIndex]);
 
-  const mask = `linear-gradient(90deg, ${
-    view.canL ? "transparent 0px, #000 40px" : "#000 0px"
-  }, ${view.canR ? "#000 calc(100% - 40px), transparent 100%" : "#000 100%"})`;
+ 
 
   const chip =
     "absolute z-10 mono text-[10px] px-2 py-0.5 rounded-full bg-black/45 text-white backdrop-blur-sm";
@@ -507,7 +505,7 @@ export default function Work() {
             className={`wk-gallery w-full grid grid-flow-col gap-2 relative overflow-x-auto pt-4! rounded-lg no-scrollbar snap-x snap-mandatory overscroll-x-contain outline-none ${
               dragging ? "wk-dragging" : ""
             }`}
-            style={{ maskImage: mask, WebkitMaskImage: mask }}
+            
           >
             {/* cover tile */}
             <div className="wk-tile group snap-start aspect-square w-150 max-sm:w-[80vw] border border-(--hair) flex relative rounded-lg overflow-hidden items-center justify-center bg-[#E9E7E8]">
