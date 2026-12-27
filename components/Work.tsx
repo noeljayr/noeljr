@@ -158,7 +158,7 @@ const CSS = `
   transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
 #work [data-reveal][data-in="true"]{opacity:1;transform:none}
 
-#work .wk-pill{position:absolute;background:var(--ink);border-radius:9999px;
+#work .wk-pill{position:absolute;background:var(--ink);border-radius:0.5rem;
   transition:left .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),
   top .3s ease,height .3s ease,opacity .3s ease;will-change:left,width}
 
@@ -454,7 +454,7 @@ export default function Work() {
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => setActive(project)}
                 onKeyDown={(e) => onTabKey(e, i)}
-                className={`relative z-10 flex items-center gap-2! py-2! px-4! rounded-full cursor-pointer select-none outline-none transition-[color,opacity] duration-300 focus-visible:ring-2 ring-(--ink)/40 ${
+                className={`relative z-10 flex items-center gap-2! py-2! px-4!  cursor-pointer select-none outline-none transition-[color,opacity] duration-300 focus-visible:ring-2 ring-(--ink)/40 ${
                   isActive ? "opacity-100" : "opacity-50 hover:opacity-100"
                 }`}
                 style={{ color: isActive ? "var(--bg)" : undefined }}
